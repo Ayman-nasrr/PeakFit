@@ -1,0 +1,73 @@
+
+.orders-page { padding-bottom: 48px; }
+.orders-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:24px; margin:22px 0 28px; }
+.orders-heading .lead { margin:0; max-width:660px; }
+.orders-heading-actions { display:flex; flex-wrap:wrap; gap:10px; }
+.orders-list { display:grid; gap:18px; }
+.order-card { border:1px solid var(--pf-border, #dce3eb); border-radius:18px; background:#fff; padding:22px; box-shadow:0 8px 26px rgba(20,40,61,.055); }
+.order-card-top { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; padding-bottom:16px; border-bottom:1px solid #edf1f5; }
+.order-ref { margin:0 0 5px; color:var(--pf-navy,#14283D); font-size:17px; font-weight:850; }
+.order-date { margin:0; color:#66788a; font-size:13px; }
+.order-status-pill { display:inline-flex; align-items:center; gap:7px; border-radius:999px; padding:7px 12px; background:#edf2f7; color:#30465d; font-size:12px; font-weight:800; white-space:nowrap; }
+.order-status-pill::before { content:""; width:7px; height:7px; border-radius:50%; background:currentColor; }
+.order-status-pill.status-pending { color:#946200; background:#fff6dc; }
+.order-status-pill.status-processing { color:#155eaa; background:#eaf3ff; }
+.order-status-pill.status-shipped { color:#5b43a5; background:#f0edff; }
+.order-status-pill.status-delivered { color:#147344; background:#e9f8ef; }
+.order-status-pill.status-cancelled { color:#a23333; background:#fff0f0; }
+.order-card-summary { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; padding:18px 0; }
+.order-summary-item small { display:block; margin-bottom:5px; color:#718096; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; }
+.order-summary-item strong { color:#1b2f43; font-size:14px; }
+.order-card-actions { display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
+.order-detail-panel { margin-top:18px; padding-top:18px; border-top:1px solid #edf1f5; }
+.order-detail-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+.order-detail-box { min-width:0; padding:16px; border-radius:12px; background:#f7f9fb; }
+.order-detail-box h3 { margin:0 0 12px; color:#1b2f43; font-size:14px; }
+.order-detail-box p { margin:5px 0; color:#536579; font-size:13px; overflow-wrap:anywhere; }
+.order-line { display:flex; align-items:flex-start; justify-content:space-between; gap:14px; padding:10px 0; border-bottom:1px solid #e5ebf1; font-size:13px; }
+.order-line:last-child { border-bottom:0; }
+.order-line small { display:block; margin-top:4px; color:#738195; }
+.order-totals { margin-top:12px; border-top:1px solid #dce4ed; padding-top:10px; }
+.order-total-row { display:flex; justify-content:space-between; gap:10px; padding:5px 0; font-size:13px; color:#536579; }
+.order-total-row.grand { color:#14283D; font-size:16px; font-weight:850; }
+.order-tracking { margin:18px 0 0; padding:16px; border-radius:12px; background:#f7f9fb; }
+.order-tracking h3 { margin:0 0 15px; color:#1b2f43; font-size:14px; }
+.order-steps { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+.order-step { position:relative; color:#8491a0; font-size:11px; font-weight:700; text-align:center; }
+.order-step::before { content:""; display:block; width:12px; height:12px; margin:0 auto 8px; border:2px solid #cbd5df; border-radius:50%; background:#fff; }
+.order-step.is-complete { color:#176c45; }
+.order-step.is-complete::before { border-color:#1c9a63; background:#1c9a63; box-shadow:inset 0 0 0 3px #fff; }
+.order-cancelled-note { color:#a23333; font-size:13px; font-weight:700; }
+.orders-state { padding:48px 20px; text-align:center; color:#607286; }
+.orders-state h2 { margin:10px 0 6px; color:#14283D; }
+.orders-state p { margin:6px 0 18px; }
+.orders-empty-icon { font-size:36px; }
+.orders-spinner { display:inline-block; width:28px; height:28px; border:3px solid #d9e2ec; border-top-color:#2867a8; border-radius:50%; animation:orders-spin .8s linear infinite; }
+@keyframes orders-spin { to { transform:rotate(360deg); } }
+.orders-notice { margin:14px 0; padding:12px 14px; border-radius:10px; background:#fff3e8; color:#8b4c16; font-size:13px; }
+.orders-notice.error { background:#fff0f0; color:#a23333; }
+.orders-pagination { display:flex; align-items:center; justify-content:center; gap:16px; margin:24px 0; color:#536579; font-size:13px; }
+.orders-pagination button:disabled { opacity:.45; cursor:not-allowed; }
+.orders-footnote { margin:22px 0 0; color:#7b8898; font-size:12px; text-align:center; }
+@media (max-width:760px) {
+  .orders-heading { align-items:flex-start; flex-direction:column; }
+  .orders-heading-actions { width:100%; }
+  .orders-heading-actions .pf-btn { flex:1; }
+  .order-card { padding:16px; }
+  .order-card-summary { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+  .order-detail-grid { grid-template-columns:1fr; }
+}
+@media (prefers-reduced-motion:reduce) { .orders-spinner { animation:none; } }
+
+.order-history-title{margin:18px 0 10px;font-size:13px;color:var(--pf-navy)}
+.order-history-timeline{list-style:none;margin:0;padding:0 0 0 16px;border-left:2px solid #dce5ef;display:grid;gap:11px}
+.order-history-event{position:relative;display:grid;grid-template-columns:1fr;gap:2px;padding-left:7px}
+.order-history-dot{position:absolute;left:-22px;top:4px;width:9px;height:9px;border-radius:50%;background:var(--pf-blue);box-shadow:0 0 0 3px #eaf1fd}
+.order-history-event strong{font-size:12px;color:var(--pf-ink)}
+.order-history-event small{font-size:10px;color:var(--pf-muted)}
+.order-step.is-current{outline:2px solid var(--pf-blue);outline-offset:3px;border-radius:6px}
+.order-card-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.order-total-breakdown{display:grid;gap:5px;max-width:340px;margin:14px 0 4px auto;padding:12px;border:1px solid #e7edf4;border-radius:9px;background:#fbfcfe}
+.order-total-breakdown p{display:flex;justify-content:space-between;gap:12px;margin:0;color:#66778a;font-size:11px}
+.order-total-breakdown p:last-child{padding-top:7px;border-top:1px solid #e7edf4;color:#14283d;font-size:13px}
+.order-total-breakdown strong{color:#14283d}

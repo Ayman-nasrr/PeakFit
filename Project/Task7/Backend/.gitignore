@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+node_modules/
+storage/products/*
+!storage/products/.gitkeep
+*.log
+.DS_Store
+
+!.env.production.example

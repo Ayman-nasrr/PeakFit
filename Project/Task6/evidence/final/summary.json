@@ -1,0 +1,166 @@
+{
+  "stage": "compare",
+  "createdAtUtc": "2026-12-04T21:41:39.392365+00:00",
+  "audits": [
+    {
+      "id": "home-mobile",
+      "name": "Home",
+      "device": "mobile",
+      "path": "/",
+      "viewport": "390x844",
+      "version": "13.7.0",
+      "scores": {
+        "performance": 100,
+        "accessibility": 92.0,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": {
+          "value": 905.3657000000001,
+          "display": "0.9\u00a0s"
+        },
+        "largest-contentful-paint": {
+          "value": 1233.389975,
+          "display": "1.2\u00a0s"
+        },
+        "speed-index": {
+          "value": 905.3657000000001,
+          "display": "0.9\u00a0s"
+        },
+        "total-blocking-time": {
+          "value": 0,
+          "display": "0\u00a0ms"
+        },
+        "cumulative-layout-shift": {
+          "value": 0,
+          "display": "0"
+        },
+        "total-byte-weight": {
+          "value": 71346,
+          "display": "Total size was 70\u00a0KiB"
+        }
+      }
+    },
+    {
+      "id": "home-desktop",
+      "name": "Home",
+      "device": "desktop",
+      "path": "/",
+      "viewport": "1440x1000",
+      "version": "13.7.0",
+      "scores": {
+        "performance": 100,
+        "accessibility": 88.0,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": {
+          "value": 244.923,
+          "display": "0.2\u00a0s"
+        },
+        "largest-contentful-paint": {
+          "value": 244.923,
+          "display": "0.2\u00a0s"
+        },
+        "speed-index": {
+          "value": 244.923,
+          "display": "0.2\u00a0s"
+        },
+        "total-blocking-time": {
+          "value": 0,
+          "display": "0\u00a0ms"
+        },
+        "cumulative-layout-shift": {
+          "value": 0,
+          "display": "0"
+        },
+        "total-byte-weight": {
+          "value": 71346,
+          "display": "Total size was 70\u00a0KiB"
+        }
+      }
+    },
+    {
+      "id": "listing-mobile",
+      "name": "Product Listing",
+      "device": "mobile",
+      "path": "/products.html",
+      "viewport": "390x844",
+      "version": "13.7.0",
+      "scores": {
+        "performance": 100,
+        "accessibility": 96.0,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": {
+          "value": 902.7123999999999,
+          "display": "0.9\u00a0s"
+        },
+        "largest-contentful-paint": {
+          "value": 902.7123999999999,
+          "display": "0.9\u00a0s"
+        },
+        "speed-index": {
+          "value": 902.7123999999999,
+          "display": "0.9\u00a0s"
+        },
+        "total-blocking-time": {
+          "value": 0,
+          "display": "0\u00a0ms"
+        },
+        "cumulative-layout-shift": {
+          "value": 0.0216906823055558,
+          "display": "0.022"
+        },
+        "total-byte-weight": {
+          "value": 80277,
+          "display": "Total size was 78\u00a0KiB"
+        }
+      }
+    },
+    {
+      "id": "details-mobile",
+      "name": "Product Details",
+      "device": "mobile",
+      "path": "/product-details.html?id=dumbbells",
+      "viewport": "390x844",
+      "version": "13.7.0",
+      "scores": {
+        "performance": 100,
+        "accessibility": 93.0,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": {
+          "value": 902.3453999999999,
+          "display": "0.9\u00a0s"
+        },
+        "largest-contentful-paint": {
+          "value": 1214.60445,
+          "display": "1.2\u00a0s"
+        },
+        "speed-index": {
+          "value": 902.3453999999999,
+          "display": "0.9\u00a0s"
+        },
+        "total-blocking-time": {
+          "value": 0,
+          "display": "0\u00a0ms"
+        },
+        "cumulative-layout-shift": {
+          "value": 0.0216906823055558,
+          "display": "0.022"
+        },
+        "total-byte-weight": {
+          "value": 79304,
+          "display": "Total size was 77\u00a0KiB"
+        }
+      }
+    }
+  ]
+}

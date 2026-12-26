@@ -1,0 +1,31 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#14283D"><title>Administrator Sign In | PeakFit</title>
+  <link rel="stylesheet" href="/admin-assets/admin.css?v=final-delivery-3">
+  <script defer src="/js/csrf-client.js"></script><script defer src="/admin-assets/admin-login.js?v=final-delivery-3"></script>
+</head>
+<body class="admin-login-page">
+  <main class="login-shell">
+    <a class="admin-brand" href="/"><span class="brand-mark">PF</span><span><strong>PeakFit</strong><small>SPORTS ADMINISTRATION</small></span></a>
+    <section class="login-card">
+      <p class="eyebrow">SECURE BACK OFFICE</p>
+      <h1>Administrator sign in</h1>
+      <p class="muted">This is the administrator-only portal. Customer credentials cannot sign in here.</p>
+      <form id="admin-login-form">
+        <div class="notice error" id="login-error" role="alert" hidden></div>
+        <label for="admin-email">Email address</label>
+        <input id="admin-email" name="email" type="email" autocomplete="username" required maxlength="150">
+        <label for="admin-password">Password</label>
+        <input id="admin-password" name="password" type="password" autocomplete="current-password" required>
+        <button class="button primary full" type="submit">Sign in to admin</button>
+      </form>
+      <a class="back-link" href="/">← Back to PeakFit storefront</a><p class="login-footnote">Shopping with PeakFit? <a href="/login.html">Customer sign in</a></p>
+    </section>
+    <p class="login-footnote">Access is checked by the server. Customer accounts cannot enter this area.</p>
+  </main>
+</body>
+</html>
+
+

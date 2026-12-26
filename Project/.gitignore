@@ -1,0 +1,28 @@
+# Operating system
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Dependencies and build output
+node_modules/
+dist/
+build/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Logs and temporary files
+*.log
+__pycache__/
+*.pyc
+
+# Uploaded coursework demo images
+Task7/Backend/storage/products/*
+!Task7/Backend/storage/products/.gitkeep
+
+!.env.production.example

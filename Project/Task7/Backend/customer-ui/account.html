@@ -1,0 +1,38 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#14283D"><meta name="description" content="Manage your PeakFit customer account.">
+  <title>My Account | PeakFit Sports</title>
+  <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/main.css?v=auth-layout-1"><link rel="stylesheet" href="/css/redesign.css?v=peakfit-ui-4">
+  <link rel="stylesheet" href="/protected-assets/account.css">
+  <script defer src="/js/csrf-client.js"></script><script type="module" src="/js/main.js"></script><script defer src="/protected-assets/account.js"></script>
+</head>
+<body data-page="account">
+  <a class="visually-hidden" href="#account-main">Skip to content</a>
+  <pf-site-header></pf-site-header>
+  <main class="page-main" id="account-main"><div class="container">
+    <pf-breadcrumb items="Home|My account"></pf-breadcrumb>
+    <header class="account-heading"><span class="eyebrow">CUSTOMER ACCOUNT</span><h1 class="page-title">My PeakFit account</h1><p class="lead">Update your profile, password and saved delivery addresses.</p></header>
+    <div id="account-status" class="account-status" role="status" aria-live="polite" hidden></div>
+    <div class="account-grid">
+      <section class="account-card"><div class="account-card-heading"><h2>Personal information</h2><p>Your account details</p></div>
+        <form id="profile-form" class="account-form"><label>Full name<input name="fullName" autocomplete="name" required minlength="2" maxlength="100"></label><label>Email address<input name="email" type="email" autocomplete="email" required maxlength="150"></label><label>Phone number<input name="phone" type="tel" autocomplete="tel" maxlength="20"></label><button class="pf-btn pf-btn--primary" type="submit">Save profile</button></form>
+      </section>
+      <section class="account-card"><div class="account-card-heading"><h2>Change password</h2><p>Keep your account secure</p></div>
+        <form id="password-form" class="account-form"><label>Current password<input name="currentPassword" type="password" autocomplete="current-password" required></label><label>New password<input name="newPassword" type="password" autocomplete="new-password" minlength="8" required><small>At least 8 characters with uppercase, lowercase and a number.</small></label><label>Confirm new password<input name="confirmPassword" type="password" autocomplete="new-password" required></label><button class="pf-btn pf-btn--primary" type="submit">Update password</button></form>
+      </section>
+      <section class="account-card address-card"><div class="account-card-heading address-heading"><div><h2>Address book</h2><p>Manage your saved delivery addresses and default location</p></div><button id="add-address" class="pf-btn pf-btn--secondary" type="button">+ Add address</button></div>
+        <div id="address-list" class="address-list"><p class="muted">Loading addresses…</p></div>
+        <form id="address-form" class="account-form address-form" hidden><input type="hidden" name="addressId"><div class="form-section-title" id="address-form-title">Add a delivery address</div><div class="address-fields"><label>Recipient name<input name="recipientName" required maxlength="100"></label><label>Phone<input name="phone" type="tel" required minlength="7" maxlength="20"></label><label>City<input name="city" required maxlength="80"></label><label>Area<input name="area" required maxlength="80"></label><label class="wide">Street address<input name="streetAddress" required maxlength="200"></label><label>Postal code<input name="postalCode" maxlength="15"></label></div><label class="default-check"><input name="isDefault" type="checkbox"> Set as default address</label><div class="address-form-actions"><button class="pf-btn pf-btn--primary" type="submit">Save address</button><button class="pf-btn pf-btn--secondary" id="cancel-address" type="button">Cancel</button></div></form>
+      </section>
+      
+      <section class="account-card order-history-shortcut"><div class="account-card-heading"><h2>Order history & tracking</h2><p>Review your purchases and follow each order status from Pending to Delivered.</p></div><a class="pf-btn pf-btn--primary" href="/my-orders">View my orders →</a></section>
+    </div>
+  </div></main>
+  <pf-site-footer></pf-site-footer><pf-toast class="pf-toast"></pf-toast>
+</body>
+</html>
+
+

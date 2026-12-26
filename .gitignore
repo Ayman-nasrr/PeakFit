@@ -1,0 +1,14 @@
+# Secrets and environment files
+.env
+.env.*
+!.env.example
+!.env.production.example
+**/node_modules/
+.presentation-build/
+**/*.log
+**/storage/products/*
+!**/storage/products/.gitkeep
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,46 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14283D">
+  <meta name="description" content="Your PeakFit Sports order confirmation.">
+  <title>Order Confirmation | PeakFit Sports</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/main.css?v=peakfit-checkout-1">
+  <link rel="stylesheet" href="css/redesign.css?v=peakfit-ui-4">
+  <link rel="stylesheet" href="css/checkout.css?v=peakfit-checkout-1">
+  <script defer src="/js/csrf-client.js"></script><script type="module" src="js/main.js"></script>
+  <script type="module" src="js/pages/order-confirmation.js"></script>
+</head>
+<body data-page="order-confirmation">
+  <a class="visually-hidden" href="#confirmation-main">Skip to order confirmation</a>
+  <pf-site-header></pf-site-header>
+  <main class="page-main" id="confirmation-main">
+    <div class="container">
+      <pf-breadcrumb items="Home|Order confirmation"></pf-breadcrumb>
+      <div id="confirmation-loading" class="checkout-empty"><p>Loading your order details…</p></div>
+      <div id="confirmation-error" class="checkout-status checkout-status--error" role="alert" hidden></div>
+      <section id="confirmation-content" class="confirmation-card" hidden>
+        <div class="confirmation-hero">
+          <div class="confirmation-check" aria-hidden="true">✓</div>
+          <span class="eyebrow">ORDER RECEIVED</span>
+          <h1 class="page-title">Thank you. Your order is confirmed.</h1>
+          <p id="confirmation-intro" class="lead">We have saved your order details.</p>
+          <div class="confirmation-reference">ORDER REFERENCE <strong id="confirmation-order-id">—</strong></div>
+        </div>
+        <div class="confirmation-details-grid">
+          <section class="confirmation-panel"><h2>Order items</h2><div id="confirmation-items"></div></section>
+          <section class="confirmation-panel"><h2>Delivery details</h2><div id="confirmation-address"></div><div class="confirmation-divider"></div><h2>Payment and totals</h2><div id="confirmation-payment"></div></section>
+        </div>
+        <div class="confirmation-actions"><a class="pf-btn pf-btn--primary" href="products.html">Continue shopping</a><a class="pf-btn pf-btn--secondary" href="/account">My account</a><a class="pf-btn pf-btn--secondary" id="confirmation-invoice-link" href="/invoice.html">Print invoice</a></div>
+        <p class="checkout-demo-note" id="confirmation-payment-note"></p>
+      </section>
+    </div>
+  <div class="container" style="padding: 0 0 32px"><a class="pf-btn pf-btn--primary" href="/my-orders">View my orders</a></div></main>
+  <pf-site-footer></pf-site-footer>
+  <pf-toast class="pf-toast"></pf-toast>
+</body>
+</html>
+
+

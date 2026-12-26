@@ -1,0 +1,131 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14283D">
+<meta name="description" content="Product details, options and availability at PeakFit Sports.">
+<script defer src="/js/csrf-client.js"></script><script>
+(() => {
+  const images = {
+    dumbbells: "assets/images/product-dumbbells.svg",
+    bands: "assets/images/product-bands.svg",
+    gloves: "assets/images/product-gloves.svg",
+    football: "assets/images/product-football.svg",
+    cones: "assets/images/product-cones.svg",
+    bottle: "assets/images/product-bottle.svg",
+    rope: "assets/images/product-rope.svg",
+    bag: "assets/images/product-bag.svg"
+  };
+  const id = new URLSearchParams(location.search).get("id") || "bands";
+  const href = images[id] || images.bands;
+  const preload = document.createElement("link");
+  preload.rel = "preload";
+  preload.as = "image";
+  preload.href = href;
+  preload.setAttribute("fetchpriority", "high");
+  document.head.appendChild(preload);
+})();
+</script>
+<title>Product Details | PeakFit Sports</title>
+<link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/redesign.css?v=peakfit-ui-4">
+<script type="module" src="js/main.js"></script>
+<script type="module" src="js/pages/product-details.js"></script>
+</head>
+<body data-page="shop">
+<a class="visually-hidden" href="#main-content">Skip to content</a>
+<pf-site-header></pf-site-header>
+<main class="page-main" id="main-content">
+<div class="container">
+<pf-breadcrumb items="Home|Shop|Product details"></pf-breadcrumb>
+<div class="pf-product-loading" data-product-loading role="status" aria-live="polite">
+  <span class="visually-hidden">Loading product details. Please wait.</span>
+  <div class="pf-product-loading-grid" aria-hidden="true">
+    <div class="pf-product-loading-gallery">
+      <div class="pf-product-loading-image"></div>
+      <div class="pf-product-loading-thumbs"><span></span><span></span><span></span><span></span></div>
+    </div>
+    <div class="pf-product-loading-summary">
+      <span class="pf-product-loading-line pf-product-loading-line--eyebrow"></span>
+      <span class="pf-product-loading-line pf-product-loading-line--title"></span>
+      <span class="pf-product-loading-line pf-product-loading-line--rating"></span>
+      <span class="pf-product-loading-line pf-product-loading-line--price"></span>
+      <span class="pf-product-loading-line pf-product-loading-line--text"></span>
+      <span class="pf-product-loading-line pf-product-loading-line--text-short"></span>
+      <span class="pf-product-loading-line pf-product-loading-line--field"></span>
+      <div class="pf-product-loading-actions"><span></span><span></span></div>
+    </div>
+  </div>
+  <div class="pf-product-loading-reviews" aria-hidden="true">
+    <span class="pf-product-loading-line"></span>
+    <span class="pf-product-loading-line pf-product-loading-line--text-short"></span>
+  </div>
+</div>
+<div class="pf-state-panel pf-state-panel--error" data-product-error role="alert" hidden>
+  <span class="pf-state-icon" aria-hidden="true">!</span>
+  <h2>Product details unavailable</h2>
+  <p data-product-error-message>We could not load this product. Check your connection and try again.</p>
+  <button class="pf-btn pf-btn--primary" type="button" data-product-retry>Try again</button>
+</div>
+<section class="pf-product-layout" aria-labelledby="product-title" hidden>
+<div class="pf-product-gallery">
+<div class="pf-gallery-main"><img data-gallery-main alt="Product image" width="300" height="220" fetchpriority="high" decoding="async"></div>
+<div class="pf-gallery-thumbs" data-gallery-thumbs aria-label="Product image gallery"></div>
+<p class="pf-gallery-caption" data-gallery-caption aria-live="polite">Image 1 of 1</p>
+</div>
+<div class="pf-product-summary">
+<span class="eyebrow" data-product-category>Gym &amp; Strength</span>
+<h1 class="pf-detail-title" id="product-title" data-product-name>Resistance Bands Set</h1>
+<p class="pf-detail-rating" data-product-rating>★ 4.7 (32 customer ratings)</p>
+<div class="pf-detail-price" data-product-price>EGP 350</div>
+<p class="pf-detail-stock">● <span data-product-stock>24 units available</span></p>
+<p class="pf-detail-description" data-product-description>A compact resistance band set for warm-ups, mobility work and full-body training at home or at the gym.</p>
+<p class="pf-help" data-product-sku>SKU: PF-RB-002</p>
+<div class="pf-option-group">
+<label class="pf-option-label" for="product-variant">PRODUCT OPTION</label>
+<select class="pf-select pf-variant-select" id="product-variant" data-product-variants required></select>
+</div>
+<div class="pf-option-group">
+<label class="pf-option-label" for="product-quantity">QUANTITY</label>
+<div class="pf-quantity-control">
+<button class="pf-quantity-step" type="button" data-quantity-decrease aria-label="Decrease quantity">−</button>
+<input class="pf-input pf-quantity-preview" id="product-quantity" data-product-quantity type="number" min="1" value="1" max="24" step="1" inputmode="numeric" required>
+<button class="pf-quantity-step" type="button" data-quantity-increase aria-label="Increase quantity">+</button>
+</div>
+<p class="pf-quantity-hint" data-quantity-hint>Maximum 24 units per item.</p>
+<p class="pf-quantity-error" data-quantity-error role="alert" hidden></p>
+</div>
+<div class="pf-product-actions">
+<button class="pf-btn pf-btn--primary" type="button" data-add-to-cart>Add to cart <span aria-hidden="true">→</span></button>
+<a class="pf-btn pf-btn--secondary" href="products.html">Continue shopping</a>
+</div>
+<pf-alert variant="info" title="Shopping preview" message="Your selected option and quantity will be saved to your cart. Signed-in customer carts sync with your PeakFit account."></pf-alert>
+<p class="pf-add-feedback" data-add-feedback role="status" aria-live="polite" hidden></p>
+</div>
+</section>
+<section class="pf-reviews" aria-labelledby="reviews-title" hidden>
+<div class="section-heading"><div><h2 class="section-title" id="reviews-title">Verified customer reviews</h2><p>Reviews are available only from customers whose order for this product was delivered.</p></div><strong class="pf-detail-rating" data-review-summary>★ 0.0 (0 verified reviews)</strong></div>
+<div class="pf-review-list" data-review-list aria-live="polite"></div>
+<div class="pf-review-editor">
+  <p class="pf-review-eligibility" data-review-eligibility-message>Checking verified-purchase eligibility…</p>
+  <a class="pf-btn pf-btn--secondary" data-review-signin href="/login.html" hidden>Sign in to write a review</a>
+  <form class="pf-review-form" data-review-form hidden>
+    <h3 data-review-form-title>Write a review</h3>
+    <label for="verified-review-rating">Your rating</label>
+    <select class="pf-input" id="verified-review-rating" name="rating" required>
+      <option value="">Choose a rating</option><option value="5">5 - Excellent</option><option value="4">4 - Very good</option><option value="3">3 - Good</option><option value="2">2 - Fair</option><option value="1">1 - Poor</option>
+    </select>
+    <label for="verified-review-text">Review (optional)</label>
+    <textarea class="pf-input" id="verified-review-text" name="reviewText" rows="4" maxlength="2000" placeholder="Share your experience with this product."></textarea>
+    <button class="pf-btn pf-btn--primary" type="submit">Submit verified review</button>
+    <p class="pf-review-form-status" data-review-form-status role="status" aria-live="polite"></p>
+  </form>
+</div>
+</section>
+</div>
+</main>
+<pf-site-footer></pf-site-footer><pf-toast class="pf-toast"></pf-toast>
+</body>
+</html>
+

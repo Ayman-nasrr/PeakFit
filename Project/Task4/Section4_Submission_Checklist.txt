@@ -1,0 +1,9 @@
+SECTION 4 SUBMISSION CHECKLIST
+
+[Included] D1 — 2 personas + 5-stage customer journey map (PDF, 2 pages)
+[Included] D2 — customer site + admin sitemap, main menu, category tree, footer and account area
+[Included] D3 — 10 desktop screens + 4 mobile wireframes (PDF, 14 pages)
+[Included] D4 — logo, HEX palette, typography, buttons, inputs, cards, alerts and icon rules (PDF, 2 pages)
+[Included] D5 — high-fidelity screens, 12-page PDF export, local interactive HTML and team Figma Design link
+
+Team follow-up before instructor submission: verify that the Figma Share setting allows the instructor to view the file, and provide the Figma Present-mode prototype link if the instructor requires a direct prototype URL.

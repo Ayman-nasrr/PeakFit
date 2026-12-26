@@ -1,0 +1,22 @@
+/* PeakFit Sports | D4 Design Tokens */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+:root {
+  --pf-navy:#14283D; --pf-blue:#2F6BDE; --pf-lime:#B9E36A; --pf-slate:#556273;
+  --pf-canvas:#F5F7FA; --pf-surface:#FFFFFF; --pf-border:#D9E1EA;
+  --pf-text:#1F2937; --pf-muted:#667085;
+  --pf-success:#198754; --pf-warning:#A66B12; --pf-danger:#C43D3D; --pf-info:#2F6BDE;
+  --pf-font:'Inter',Arial,sans-serif;
+  --pf-h1:36px; --pf-h2:28px; --pf-h3:22px; --pf-body:16px; --pf-small:14px; --pf-caption:12px;
+  --pf-space-1:4px; --pf-space-2:8px; --pf-space-3:12px; --pf-space-4:16px; --pf-space-6:24px; --pf-space-8:32px; --pf-space-12:48px;
+  --pf-radius-control:8px; --pf-radius-card:12px; --pf-radius-panel:16px;
+}
+body{font-family:var(--pf-font);color:var(--pf-text);background:var(--pf-canvas);font-size:var(--pf-body);line-height:1.5}
+.pf-button{min-height:44px;padding:0 16px;border-radius:var(--pf-radius-control);font:600 14px var(--pf-font);cursor:pointer}
+.pf-button--primary{background:var(--pf-blue);color:#fff;border:1px solid var(--pf-blue)}
+.pf-button--secondary{background:#fff;color:var(--pf-navy);border:1px solid var(--pf-border)}
+.pf-button--accent{background:var(--pf-lime);color:var(--pf-navy);border:1px solid var(--pf-lime)}
+.pf-input{min-height:44px;padding:10px 12px;border:1px solid #BCC7D3;border-radius:var(--pf-radius-control);background:#fff;font:400 14px var(--pf-font)}
+.pf-input:focus{outline:2px solid rgb(47 107 222 / 22%);border:2px solid var(--pf-blue)}
+.pf-card{padding:16px;border:1px solid var(--pf-border);border-radius:var(--pf-radius-card);background:#fff;box-shadow:0 2px 8px rgb(20 40 61 / 6%)}
+.pf-alert{padding:12px 16px;border-radius:var(--pf-radius-control);font-size:14px}
+.pf-alert--success{background:#EAF6EE;color:#146C43}.pf-alert--warning{background:#FFF6E5;color:#805500}.pf-alert--error{background:#FDECEC;color:#B42318}.pf-alert--info{background:#EAF2FF;color:#1E56B3}

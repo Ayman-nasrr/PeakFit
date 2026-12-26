@@ -1,0 +1,49 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Printable invoice for your PeakFit Sports order.">
+  <meta name="theme-color" content="#14283D">
+  <title>Order Invoice | PeakFit Sports</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/main.css?v=section9-invoice-1">
+  <link rel="stylesheet" href="css/redesign.css?v=peakfit-ui-4">
+  <link rel="stylesheet" href="css/invoice.css?v=section9-invoice-1">
+  <script defer src="/js/csrf-client.js"></script><script type="module" src="js/main.js"></script>
+  <script type="module" src="js/pages/invoice.js"></script>
+</head>
+<body data-page="invoice">
+  <pf-site-header></pf-site-header>
+  <main class="page-main invoice-page">
+    <div class="container">
+      <div class="invoice-actions"><a class="pf-btn pf-btn--secondary" href="/my-orders">Back to my orders</a><button id="print-invoice" class="pf-btn pf-btn--primary" type="button" disabled>Print / Save as PDF</button></div>
+      <div id="invoice-loading" class="invoice-state">Loading invoice…</div>
+      <div id="invoice-error" class="invoice-error" role="alert" hidden></div>
+      <article id="invoice-document" class="invoice-document" hidden>
+        <header class="invoice-header">
+          <div><span class="invoice-eyebrow">PEAKFIT SPORTS</span><h1>Order invoice</h1><p>Sports &amp; fitness essentials</p></div>
+          <div class="invoice-reference"><small>INVOICE / ORDER</small><strong id="invoice-number">—</strong><small id="invoice-date">—</small></div>
+        </header>
+        <div class="invoice-parties">
+          <section><h2>Bill / ship to</h2><strong id="invoice-recipient">—</strong><p id="invoice-address">—</p><p id="invoice-phone">—</p></section>
+          <section><h2>Order information</h2><p>Order status: <strong id="invoice-order-status">—</strong></p><p>Delivery: <strong id="invoice-shipping-method">—</strong></p><p>Payment: <strong id="invoice-payment-method">—</strong></p><p>Payment status: <strong id="invoice-payment-status">—</strong></p></section>
+        </div>
+        <div class="invoice-table-wrap"><table class="invoice-table"><thead><tr><th>Item</th><th>Variant / SKU</th><th>Qty</th><th>Unit price</th><th>Line total</th></tr></thead><tbody id="invoice-lines"></tbody></table></div>
+        <section class="invoice-totals" aria-label="Invoice totals">
+          <p><span>Subtotal</span><strong id="invoice-subtotal">—</strong></p>
+          <p><span>Coupon</span><strong id="invoice-coupon">—</strong></p>
+          <p><span>Discount</span><strong id="invoice-discount">—</strong></p>
+          <p><span>Tax</span><strong id="invoice-tax">—</strong></p>
+          <p><span>Shipping</span><strong id="invoice-shipping">—</strong></p>
+          <p class="invoice-grand-total"><span>Total payable</span><strong id="invoice-total">—</strong></p>
+        </section>
+        <footer class="invoice-footer"><strong>Thank you for shopping with PeakFit Sports.</strong><p>This invoice is generated from the order record stored in PeakFit Sports. Keep it for your records.</p></footer>
+      </article>
+    </div>
+  </main>
+  <pf-site-footer></pf-site-footer>
+</body>
+</html>
+
+

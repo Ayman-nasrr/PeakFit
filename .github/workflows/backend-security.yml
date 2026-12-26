@@ -1,0 +1,41 @@
+name: PeakFit Backend Checks and Dependency Audit
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'Project/Task7/Backend/**'
+      - 'Project/Task5/PeakFit_Frontend/**'
+      - '.github/workflows/backend-security.yml'
+  pull_request:
+    paths:
+      - 'Project/Task7/Backend/**'
+      - 'Project/Task5/PeakFit_Frontend/**'
+      - '.github/workflows/backend-security.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: Project/Task7/Backend
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Use Node.js 24 LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install exact declared dependencies
+        run: npm install --ignore-scripts --no-audit --no-fund
+      - name: Syntax checks
+        run: npm run check
+      - name: Unit tests
+        run: npm test
+      - name: Production dependency audit
+        run: npm run security:check

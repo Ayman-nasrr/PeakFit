@@ -1,0 +1,9 @@
+
+.pf-toast-dismiss { position:absolute; top:8px; right:9px; display:grid; width:27px; height:27px; place-items:center; border:0; border-radius:50%; background:#F2F5F8; color:var(--pf-slate); font-size:19px; line-height:1; cursor:pointer; }
+.pf-toast-dismiss:focus-visible { outline:2px solid var(--pf-blue); outline-offset:2px; }
+.pf-toast--success { border-color:#CBE8D4; }
+.pf-toast--warning { border-color:#F0D9A8; }
+.pf-toast--error { border-color:#F1C6C6; }
+
+/* Allow the toast's accessible dismiss control to receive input while shown. */
+.pf-toast.is-visible { pointer-events:auto; }

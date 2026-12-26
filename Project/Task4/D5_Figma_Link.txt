@@ -1,0 +1,7 @@
+PeakFit Sports — D5 High-Fidelity Prototype
+
+Figma Design file (team-provided):
+https://www.figma.com/design/i82Z0MMFFF2JJsEyWN4XA8/PeakFit-Sports---D5-High-Fidelity-Prototype?node-id=0-1&t=17lHsHEmEPd4qrCm-1
+
+The team confirmed that the prototype screens navigate through the primary purchase flow. Open the file in Figma and use Present to launch the interactive prototype.
+Before sharing with the instructor, confirm Share access is set to Anyone with the link / Can view, subject to team policy.

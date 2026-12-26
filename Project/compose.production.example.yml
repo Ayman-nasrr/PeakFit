@@ -1,0 +1,33 @@
+services:
+  peakfit-sports:
+    build:
+      context: .
+      dockerfile: Dockerfile.production
+    image: peakfit-sports:release
+    env_file:
+      - ./Task7/Backend/.env.production
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      FRONTEND_DIR: /app/Task5/PeakFit_Frontend
+    # Bind locally and place an HTTPS reverse proxy in front of this port.
+    ports:
+      - "127.0.0.1:${APP_PORT:-3000}:3000"
+    volumes:
+      - peakfit_product_uploads:/app/Task7/Backend/storage
+    restart: unless-stopped
+    init: true
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/health/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+volumes:
+  peakfit_product_uploads:

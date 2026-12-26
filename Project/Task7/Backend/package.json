@@ -1,0 +1,32 @@
+﻿{
+  "name": "peakfit-sports-backend",
+  "version": "1.7.0",
+  "private": true,
+  "description": "PeakFit Sports Sections 7\u20139 - Express and Microsoft SQL Server backend",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "create-admin": "node scripts/create-admin.js",
+    "test": "node --test tests/*.test.js",
+    "check": "node --check server.js && node --check src/config-validation.js && node --check src/security.js && node --check src/paymob.js && node --check src/paymob-routes.js && node --check src/admin-permissions.js && node --check src/db.js && node --check src/sqlserver-query.js && node --check src/auth.js && node --check src/session-cookies.js && node --check src/customer.js && node --check src/cart-validation.js && node --check src/order-workflow.js && node --check src/order-admin-filters.js && node --check src/checkout-workflow.js && node --check src/admin.js && node --check src/catalog.js && node --check scripts/create-admin.js && node --check scripts/check-db.js && node --check admin-ui/admin.js && node --check customer-ui/orders.js && node --check admin-ui/admin-login.js && node --check customer-ui/account.js && node --check ../../Task5/PeakFit_Frontend/js/pages/password-reset.js && node --check ../../Task5/PeakFit_Frontend/js/pages/checkout.js && node --check ../../Task5/PeakFit_Frontend/js/components/site-header.js && node --check src/coupon-workflow.js && node --check src/order-operations.js && node --check ../../Task5/PeakFit_Frontend/js/pages/invoice.js && node --check ../../Task5/PeakFit_Frontend/js/pages/product-details.js && node --check ../../Task5/PeakFit_Frontend/js/pages/order-confirmation.js && node --check ../../Task5/PeakFit_Frontend/js/csrf-client.js",
+    "db:check": "node scripts/check-db.js",
+    "security:check": "npm audit --omit=dev --audit-level=high"
+  },
+  "engines": {
+    "node": ">=24.23.0 <27"
+  },
+  "dependencies": {
+    "bcryptjs": "3.0.3",
+    "cookie-parser": "1.4.7",
+    "dotenv": "18.0.10",
+    "express": "4.22.3",
+    "express-rate-limit": "8.7.5",
+    "helmet": "8.3.1",
+    "jsonwebtoken": "9.0.2",
+    "multer": "2.5.0",
+    "sharp": "0.35.6",
+    "mssql": "11.0.3"
+  }
+}
+

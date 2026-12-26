@@ -1,0 +1,97 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14283D">
+  <meta name="description" content="Complete your PeakFit Sports order.">
+  <title>Checkout | PeakFit Sports</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/main.css?v=peakfit-checkout-1">
+  <link rel="stylesheet" href="css/redesign.css?v=peakfit-ui-4">
+  <link rel="stylesheet" href="css/checkout.css?v=peakfit-checkout-1">
+  <script defer src="/js/csrf-client.js"></script><script type="module" src="js/main.js"></script>
+  <script type="module" src="js/pages/checkout.js"></script>
+</head>
+<body data-page="checkout">
+  <a class="visually-hidden" href="#checkout-main">Skip to checkout</a>
+  <pf-site-header></pf-site-header>
+  <main class="page-main" id="checkout-main">
+    <div class="container">
+      <pf-breadcrumb items="Home|Cart|Checkout"></pf-breadcrumb>
+      <header class="checkout-heading">
+        <span class="eyebrow">SECURE CHECKOUT</span>
+        <h1 class="page-title">Complete your order</h1>
+        <p class="lead">Choose where your order should be delivered, select a shipping method and confirm payment.</p>
+      </header>
+      <div id="checkout-status" class="checkout-status" role="status" aria-live="polite" hidden></div>
+      <section id="checkout-empty" class="checkout-empty" hidden>
+        <div class="checkout-empty-icon" aria-hidden="true">🛒</div>
+        <h2>Your cart is empty</h2>
+        <p>Add a product before continuing to checkout.</p>
+        <a class="pf-btn pf-btn--primary" href="products.html">Browse products</a>
+      </section>
+      <section id="checkout-no-address" class="checkout-empty" hidden>
+        <div class="checkout-empty-icon" aria-hidden="true">⌖</div>
+        <h2>Add a delivery address first</h2>
+        <p>Checkout uses a saved address from your PeakFit account. Add one, then return here.</p>
+        <a class="pf-btn pf-btn--primary" href="/account">Manage delivery addresses</a>
+      </section>
+      <div id="checkout-layout" class="checkout-layout" hidden>
+        <form id="checkout-form" class="checkout-main-card" novalidate>
+          <section class="checkout-section" aria-labelledby="delivery-address-title">
+            <div class="checkout-section-heading"><span class="checkout-step-number">01</span><div><h2 id="delivery-address-title">Delivery address</h2><p>Choose one of your saved addresses.</p></div></div>
+            <div id="checkout-addresses" class="checkout-address-grid"></div>
+            <a class="checkout-inline-link" href="/account">+ Add or edit saved addresses</a>
+          </section>
+          <section class="checkout-section" aria-labelledby="shipping-method-title">
+            <div class="checkout-section-heading"><span class="checkout-step-number">02</span><div><h2 id="shipping-method-title">Shipping method</h2><p>Select the delivery option that serves your destination.</p></div></div>
+            <div class="checkout-field"><label for="shipping-method">Available delivery methods</label><select class="pf-input" id="shipping-method" name="shippingMethodId" required></select></div>
+            <p id="shipping-estimate" class="checkout-hint"></p>
+          </section>
+          <section class="checkout-section" aria-labelledby="payment-method-title">
+            <div class="checkout-section-heading"><span class="checkout-step-number">03</span><div><h2 id="payment-method-title">Payment method</h2><p>Choose how you want to pay for this order.</p></div></div>
+            <div class="checkout-payment-grid">
+              <label class="checkout-choice is-selected"><input type="radio" name="paymentMethod" value="Cash on Delivery" checked><span class="checkout-choice-icon" aria-hidden="true">৳</span><span><strong>Cash on Delivery</strong><small>Pay when your order arrives. Payment stays pending until collection.</small></span></label>
+              <label class="checkout-choice checkout-choice--disabled"><input id="sandbox-card-choice" type="radio" name="paymentMethod" value="Sandbox Demo" disabled><span class="checkout-choice-icon" aria-hidden="true">V</span><span><strong>Visa — demo simulation</strong><small>Completes a simulated payment for the college demo. No card number is requested or saved; no real payment is made.</small></span></label>
+            </div>
+            <p class="checkout-demo-note">The Visa demo option simulates a successful payment only. It does not connect to a bank or charge money.</p>
+            <div id="demo-card-fields" class="demo-card-fields" hidden>
+              <p class="checkout-demo-note">Demo only — enter any 16-digit test card number, a 3-digit CVV, and a future expiry date. Do not use a real card; details stay in this browser and are never sent to or saved by the server.</p>
+              <div class="demo-card-grid">
+                <div class="checkout-field demo-card-number"><label for="demo-card-number">Test card number</label><input class="pf-input" id="demo-card-number" type="text" inputmode="numeric" maxlength="16" autocomplete="off" placeholder="16 digits"></div>
+                <div class="checkout-field"><label for="demo-card-expiry">Expiry date</label><input class="pf-input" id="demo-card-expiry" type="text" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="MM/YY"></div>
+                <div class="checkout-field"><label for="demo-card-cvv">CVV</label><input class="pf-input" id="demo-card-cvv" type="password" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="123"></div>
+              </div>
+            </div>
+          </section>
+          <div class="checkout-form-actions"><a class="checkout-back-link" href="products.html">← Continue shopping</a><button id="place-order-button" class="pf-btn pf-btn--primary" type="submit">Place order <span aria-hidden="true">→</span></button></div>
+        </form>
+        <aside class="checkout-summary-card" aria-labelledby="checkout-summary-title">
+          <h2 id="checkout-summary-title">Order summary</h2>
+          <div id="checkout-items" class="checkout-summary-items"></div>
+          <section class="checkout-coupon-box" aria-label="Coupon code">
+            <label for="coupon-code">Coupon or discount code</label>
+            <div class="checkout-coupon-controls">
+              <input class="pf-input" id="coupon-code" name="couponCode" maxlength="40" autocomplete="off" placeholder="e.g. WELCOME10">
+              <button class="pf-btn pf-btn--secondary" id="apply-coupon" type="button">Apply</button>
+            </div>
+            <p id="coupon-message" class="checkout-hint" role="status" aria-live="polite"></p>
+          </section>
+          <div class="checkout-total-row"><span>Subtotal</span><strong id="checkout-subtotal">EGP 0.00</strong></div>
+          <div class="checkout-total-row"><span>Discount</span><strong id="checkout-discount">− EGP 0.00</strong></div>
+          <div class="checkout-total-row"><span>Tax</span><strong id="checkout-tax">EGP 0.00</strong></div>
+          <div class="checkout-total-row"><span>Shipping</span><strong id="checkout-shipping">EGP 0.00</strong></div>
+          <div class="checkout-total-row checkout-total-final"><span>Total payable</span><strong id="checkout-total">EGP 0.00</strong></div>
+          <p class="checkout-summary-note">All prices, discounts, tax, shipping and stock are recalculated and verified by the server when you place the order.</p>
+        </aside>
+      </section>
+    </div>
+  </main>
+  <pf-site-footer></pf-site-footer>
+  <pf-toast class="pf-toast"></pf-toast>
+</body>
+</html>
+
+
+

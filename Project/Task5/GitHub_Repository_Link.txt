@@ -1,0 +1,5 @@
+PeakFit Sports — Shared GitHub Repository
+https://github.com/Ayman-nasrr/PeakFit-Sports-Ecommerce
+
+Public repository. Current Section 5 source is published on branch main.
+Commits currently belong to Ayman-nasrr; the other five team members must add genuine commits using their own GitHub accounts.

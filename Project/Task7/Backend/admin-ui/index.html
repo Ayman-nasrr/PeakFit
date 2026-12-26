@@ -1,0 +1,83 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#14283D"><title>PeakFit Admin Dashboard</title>
+  <link rel="stylesheet" href="/admin-assets/admin.css?v=final-delivery-3">
+  <script defer src="/js/csrf-client.js"></script><script defer src="/admin-assets/admin.js?v=final-delivery-3"></script>
+</head>
+<body class="admin-app">
+  <div class="admin-layout">
+    <aside class="sidebar">
+      <a class="admin-brand" href="/admin"><span class="brand-mark">PF</span><span><strong>PeakFit</strong><small>ADMIN PANEL</small></span></a>
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Admin navigation">
+        <button class="nav-item active" data-page="dashboard"><span>▦</span> Dashboard</button>
+        <button class="nav-item" data-page="orders"><span>▤</span> Orders</button>
+        <button class="nav-item" data-page="products"><span>▣</span> Products</button>
+        <button class="nav-item" data-page="categories"><span>▤</span> Categories</button>
+        <button class="nav-item" data-page="stock"><span>↕</span> Stock management</button>
+      </nav>
+      <div class="sidebar-bottom"><span class="status-dot"></span> Database-connected workspace</div>
+    </aside>
+    <main class="main-panel">
+      <header class="topbar">
+        <div><p class="eyebrow">PEAKFIT SPORTS / BACK OFFICE</p><h1 id="page-title">Dashboard</h1></div>
+        <div class="topbar-actions"><a class="button secondary" href="/" target="_blank" rel="noopener">View storefront ↗</a><span class="admin-user" id="admin-user">Administrator</span><button class="button ghost" id="logout-button" type="button">Sign out</button></div>
+      </header>
+      <div class="page-content">
+        <div id="page-notice" class="notice" role="status" hidden></div>
+        <section id="view-dashboard" class="page-view"></section>
+        <section id="view-orders" class="page-view" hidden></section>
+        <section id="view-products" class="page-view" hidden></section>
+        <section id="view-categories" class="page-view" hidden></section>
+        <section id="view-stock" class="page-view" hidden></section>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="product-dialog" class="editor-dialog">
+    <form id="product-form" method="dialog">
+      <div class="dialog-header"><div><p class="eyebrow">CATALOGUE</p><h2 id="product-dialog-title">Add product</h2></div><button class="icon-button" type="button" data-close-dialog aria-label="Close">×</button></div>
+      <div class="notice error" id="product-error" role="alert" hidden></div>
+      <div class="form-grid">
+        <label>Product name<input name="productName" required maxlength="120"></label>
+        <label>SKU<input name="sku" required maxlength="40"></label>
+        <label>Brand<input name="brand" required maxlength="80"></label>
+        <label>Category<select name="categoryId" required id="product-category"></select></label>
+        <label>Low-stock threshold<input name="lowStockThreshold" type="number" min="0" step="1" value="5" required></label>
+        <label>Status<select name="productStatus"><option>Active</option><option>Out of Stock</option><option>Discontinued</option></select></label>
+        <label class="full-field">Description<textarea name="description" rows="3" maxlength="5000"></textarea></label>
+      </div>
+      <div class="section-heading"><div><h3>Variants</h3><p>Each variant has its own size, color, price and stock.</p></div><button type="button" class="button secondary small" id="add-variant">+ Add variant</button></div>
+      <div id="variant-rows" class="variant-rows"></div>
+      <div id="product-image-section" class="image-manager" hidden>
+        <div class="section-heading"><div><h3>Product images</h3><p>JPEG, PNG or WebP · 300–6000 px · up to 5 MB each · maximum 8 per upload</p></div></div>
+        <div id="current-images" class="image-list"></div>
+        <div class="upload-row"><input id="product-images" type="file" accept="image/jpeg,image/png,image/webp" multiple><label class="check-inline"><input id="set-images-main" type="checkbox"> Set first uploaded image as main</label><button id="upload-images" type="button" class="button secondary">Upload selected images</button></div>
+      </div>
+      <div class="dialog-actions"><button class="button secondary" type="button" data-close-dialog>Cancel</button><button class="button primary" type="submit">Save product</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="order-dialog" class="editor-dialog order-dialog">
+    <div class="order-dialog-body">
+      <div class="dialog-header"><div><p class="eyebrow">ORDER MANAGEMENT</p><h2 id="order-dialog-title">Order details</h2></div><button class="icon-button" type="button" data-close-dialog aria-label="Close">×</button></div>
+      <div id="order-detail-content"><div class="empty-state">Loading order details…</div></div>
+    </div>
+  </dialog>
+
+  <dialog id="category-dialog" class="editor-dialog compact-dialog">
+    <form id="category-form" method="dialog">
+      <div class="dialog-header"><div><p class="eyebrow">CATALOGUE STRUCTURE</p><h2 id="category-dialog-title">Add category</h2></div><button class="icon-button" type="button" data-close-dialog aria-label="Close">×</button></div>
+      <div class="notice error" id="category-error" role="alert" hidden></div>
+      <label>Category name<input name="categoryName" required maxlength="80"></label>
+      <label>Description<textarea name="description" rows="3" maxlength="255"></textarea></label>
+      <label>Parent category<select name="parentCategoryId" id="parent-category"><option value="">Main category</option></select></label>
+      <div class="dialog-actions"><button class="button secondary" type="button" data-close-dialog>Cancel</button><button class="button primary" type="submit">Save category</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
+
+

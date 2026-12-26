@@ -1,0 +1,1 @@
+﻿These three SVG social-card samples use existing project product images. All campaign text is draft sample copy; publish only after verifying current product, price, inventory, delivery details, policies, and links.

@@ -1,0 +1,44 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14283D">
+  <meta name="description" content="Review your PeakFit Sports orders and track fulfilment status.">
+  <title>My Orders | PeakFit Sports</title>
+  <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/main.css?v=final-orders-1">
+  <link rel="stylesheet" href="/css/redesign.css?v=peakfit-ui-4">
+  <link rel="stylesheet" href="/protected-assets/orders.css?v=final-orders-1">
+  <script defer src="/js/csrf-client.js"></script><script type="module" src="/js/main.js"></script>
+  <script defer src="/protected-assets/orders.js?v=final-orders-1"></script>
+</head>
+<body data-page="orders">
+  <a class="visually-hidden" href="#orders-main">Skip to orders</a>
+  <pf-site-header></pf-site-header>
+  <main class="page-main" id="orders-main">
+    <div class="container orders-page">
+      <pf-breadcrumb items="Home|My account|My orders"></pf-breadcrumb>
+      <header class="orders-heading">
+        <div><span class="eyebrow">YOUR PEAKFIT PURCHASES</span><h1 class="page-title">My orders</h1>
+          <p class="lead">Review previous purchases and follow the latest fulfilment status.</p></div>
+        <div class="orders-heading-actions"><a class="pf-btn pf-btn--secondary" href="/account">Account settings</a><button class="pf-btn pf-btn--primary" id="refresh-orders" type="button">Refresh status</button></div>
+      </header>
+      <div id="orders-status" class="orders-notice" role="status" aria-live="polite" hidden></div>
+      <div id="orders-loading" class="orders-state"><span class="orders-spinner" aria-hidden="true"></span><p>Loading your orders…</p></div>
+      <div id="orders-empty" class="orders-state" hidden><div class="orders-empty-icon" aria-hidden="true">📦</div><h2>No orders yet</h2><p>When you place an order, its status and details will appear here.</p><a class="pf-btn pf-btn--primary" href="/products.html">Explore products</a></div>
+      <section id="orders-list" class="orders-list" aria-label="Your order history" hidden></section>
+      <nav id="orders-pagination" class="orders-pagination" aria-label="Order history pages" hidden>
+        <button class="pf-btn pf-btn--secondary" id="orders-previous" type="button">Previous</button>
+        <span id="orders-page-label" aria-live="polite"></span>
+        <button class="pf-btn pf-btn--secondary" id="orders-next" type="button">Next</button>
+      </nav>
+      <p class="orders-footnote">Status updates are provided by the PeakFit store team. Live courier GPS tracking is not part of this service.</p>
+    </div>
+  </main>
+  <pf-site-footer></pf-site-footer>
+  <pf-toast class="pf-toast"></pf-toast>
+</body>
+</html>
+
+
